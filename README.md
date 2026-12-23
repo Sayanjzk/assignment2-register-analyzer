@@ -25,10 +25,10 @@ The program loads `100` into `RAX`, `250` into `RBX`, `500` into `RCX`, `0x3A` i
 
 At the start, `EAX = 0x9ABCDEF0`, `AX = 0xDEF0`, `AH = 0xDE`, and `AL = 0xF0`. Writing to `EAX` clears the upper 32 bits of `RAX`. I also learned this during our defense.
 
-- [RAX before changes](docs/screenshots/register-rax-initial.png)
-- [After AL](docs/screenshots/register-after-al.png)
-- [After AX](docs/screenshots/register-after-ax.png)
-- [After EAX](docs/screenshots/register-after-eax.png)
+- ![RAX before changes](docs/screenshots/register-rax-initial.png)
+- ![After AL](docs/screenshots/register-after-al.png)
+- ![After AX](docs/screenshots/register-after-ax.png)
+- ![After EAX](docs/screenshots/register-after-eax.png)
 
 | Special register | Purpose |
 |---|---|
@@ -44,22 +44,22 @@ At the start, `EAX = 0x9ABCDEF0`, `AX = 0xDEF0`, `AH = 0xDE`, and `AL = 0xF0`. W
 
 `mov rax, rbx` copies a value from `RBX` (source) to `RAX` (destination). `mov rcx, 100` and `mov rdx, 0x1234` use immediate numbers as sources. The debugger showed `RAX = 250`, `RCX = 100`, and `RDX = 0x1234`.
 
-[Register and immediate addressing](docs/screenshots/register-immediate-addressing.png)
+![Register and immediate addressing](docs/screenshots/register-immediate-addressing.png)
 
 The array is `numbers dq 10, 20, 30, 40, 50`. Each element uses 8 bytes.
 
 | Mode | Address expression | Stored result |
 |---|---|---:|
-| Direct | `[rel numbers]` | `direct_first = 10` |
-| Register indirect | `lea rbx, [rel numbers]`, then `[rbx]` | `indirect_first = 10` |
-| Based-indexed | `[rbx + rcx*8]`, `RCX = 2` | `indexed_third = 30` |
-| Displacement | `[rbx + 8]` | `second_value = 20` |
-| Indexed | `[rbx + rcx*8]` | `third_value = 30` |
-| Index and displacement | `[rbx + rcx*8 + 16]` | `fifth_value = 50` |
+| Direct | `![rel numbers]` | `direct_first = 10` |
+| Register indirect | `lea rbx, ![rel numbers]`, then `![rbx]` | `indirect_first = 10` |
+| Based-indexed | `![rbx + rcx*8]`, `RCX = 2` | `indexed_third = 30` |
+| Displacement | `![rbx + 8]` | `second_value = 20` |
+| Indexed | `![rbx + rcx*8]` | `third_value = 30` |
+| Index and displacement | `![rbx + rcx*8 + 16]` | `fifth_value = 50` |
 
 The address formula is **base + index × scale + displacement**. For the fifth element, the offset is `2 × 8 + 16 = 32` bytes. The scale is 8 because each `dq` is 8 bytes.
 
-[Array results in memory](docs/screenshots/array-results.png)
+![Array results in memory](docs/screenshots/array-results.png)
 
 ## D. Processor flags
 
@@ -73,10 +73,10 @@ I stopped on the `nop` immediately after each arithmetic instruction so the flag
 
 `ZF` means zero result. `CF` means an unsigned carry or borrow, so it is set for `3 - 5`. `SF` copies the result's highest bit. `OF` means signed overflow: `127 + 1` becomes `0x80`, which is -128 as a signed byte. CF is 0 there because no bit carried out of the byte. In SASM, set flags appear by name in the `eflags` row.
 
-- [ZF after 25 - 25](docs/screenshots/flag-zf.png)
-- [Result of 3 - 5](docs/screenshots/flag-borrow-result.png)
-- [CF and SF after 3 - 5](docs/screenshots/flag-cf-sf.png)
-- [OF after 127 + 1](docs/screenshots/flag-of.png)
+- ![ZF after 25 - 25](docs/screenshots/flag-zf.png)
+- ![Result of 3 - 5](docs/screenshots/flag-borrow-result.png)
+- ![CF and SF after 3 - 5](docs/screenshots/flag-cf-sf.png)
+- ![OF after 127 + 1](docs/screenshots/flag-of.png)
 
 ## E. Bitwise operations
 
@@ -91,7 +91,7 @@ The inputs are `0x3C = 00111100` and `0x0F = 00001111`. I used `AL` and stored e
 
 `AND` keeps bits set in both inputs. `OR` keeps bits set in either input. `XOR` keeps bits where the inputs differ. `NOT` flips every bit and does not change flags. SASM showed `0xC3` as -61 in Smart mode because it interpreted the byte as signed; Hex mode shows `0xC3`.
 
-[Bitwise results in memory](docs/screenshots/bitwise-results.png)
+![Bitwise results in memory](docs/screenshots/bitwise-results.png)
 
 ## F. How to assemble, run and inspect
 
